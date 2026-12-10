@@ -5,12 +5,169 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PharmaFlora</title>
   <style>
-    body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 10px; }
-    img { max-width: 100%; height: auto; margin-bottom: 10px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f2;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(163, 198, 140, 0.25) 0%, transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(163, 198, 140, 0.25) 0%, transparent 25%);
+      color: #2c3e2e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 15px 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Decorative Botanical Header */
+    .floral-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 15px 25px;
+      background: #ffffff;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(45, 75, 48, 0.08);
+      border: 1px solid #dce6d5;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .floral-header h1 {
+      font-size: 1.5rem;
+      color: #2e5a36;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .flower-icon {
+      font-size: 1.4rem;
+    }
+
+    /* Decorative Corner Flowers (CSS Shapes) */
+    .corner-flower {
+      position: fixed;
+      width: 120px;
+      height: 120px;
+      pointer-events: none;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    .top-left {
+      top: -20px;
+      left: -20px;
+    }
+
+    .bottom-right {
+      bottom: -20px;
+      right: -20px;
+      transform: rotate(180deg);
+    }
+
+    /* Sheet Container */
+    .sheet-container {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      z-index: 1;
+    }
+
+    .sheet-card {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(34, 60, 38, 0.1);
+      border: 2px solid #e1eadb;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .sheet-card::before {
+      content: "🌿";
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: #f4f7f2;
+      padding: 0 6px;
+      font-size: 1.1rem;
+      border-radius: 10px;
+    }
+
+    .sheet-card::after {
+      content: "🌸";
+      position: absolute;
+      bottom: -12px;
+      right: 20px;
+      background: #f4f7f2;
+      padding: 0 6px;
+      font-size: 1.1rem;
+      border-radius: 10px;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .floral-footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #5c7660;
+      text-align: center;
+      z-index: 1;
+    }
   </style>
 </head>
 <body>
-  <img src="https://i.imgur.com/NWmd5e8_d.webp?maxwidth=760&fidelity=grand" alt="PharmaFlora Sheet 1">
-  <img src="https://i.imgur.com/s30Isij_d.webp?maxwidth=760&fidelity=grand" alt="PharmaFlora Sheet 2">
+
+  <!-- Decorative SVG Corner Vines/Flowers -->
+  <svg class="corner-flower top-left" viewBox="0 0 100 100" fill="#3b7a47">
+    <circle cx="30" cy="30" r="15" />
+    <circle cx="55" cy="25" r="12" />
+    <circle cx="25" cy="55" r="12" />
+    <circle cx="50" cy="50" r="14" />
+    <circle cx="40" cy="40" r="8" fill="#88b874" />
+  </svg>
+
+  <svg class="corner-flower bottom-right" viewBox="0 0 100 100" fill="#3b7a47">
+    <circle cx="30" cy="30" r="15" />
+    <circle cx="55" cy="25" r="12" />
+    <circle cx="25" cy="55" r="12" />
+    <circle cx="50" cy="50" r="14" />
+    <circle cx="40" cy="40" r="8" fill="#88b874" />
+  </svg>
+
+  <header class="floral-header">
+    <span class="flower-icon">🌱</span>
+    <h1>PharmaFlora</h1>
+    <span class="flower-icon">🌺</span>
+  </header>
+
+  <main class="sheet-container">
+    <div class="sheet-card">
+      <img src="https://i.imgur.com/NWmd5e8_d.webp?maxwidth=760&fidelity=grand" alt="PharmaFlora Sheet 1">
+    </div>
+    <div class="sheet-card">
+      <img src="https://i.imgur.com/s30Isij_d.webp?maxwidth=760&fidelity=grand" alt="PharmaFlora Sheet 2">
+    </div>
+  </main>
+
+  <footer class="floral-footer">
+    ✿ Botanical & Medicinal Plant Reference ✿
+  </footer>
+
 </body>
 </html>
